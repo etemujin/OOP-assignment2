@@ -1,0 +1,7 @@
+﻿bin/
+out/
+target/
+.metadata/
+.DS_Store
+Thumbs.db
+*.log
