@@ -1,28 +1,23 @@
 ﻿package ProblemDomain;
 
-import ProblemDomain.exceptions.VehicleNotAvailableException;
-
 public class Hybrid extends Vehicle {
-
-    // TODO: powertrain + electric range fields and helpers
-
-    public Hybrid() {
-        super();
-        // TODO
+	
+	protected String powerTrain;
+	protected int electricRange;
+	
+    public Hybrid(String id, String t, String st, int s, double f, int sts, int y, String dt, double p, int q, String pt, int er) {
+        super(id, t, st, s, f, sts, y, dt, p, q);
+        powerTrain = pt;
+        electricRange = er;
     }
 
     @Override
-    public boolean isAvailable() { throw new UnsupportedOperationException("TODO"); }
+    public String toFileString() {
+    	return carId + ";" + vehicleType + ";" + subtype + ";" + speed + ";" + fuel + ";" + seats + ";" + year + ";" + driveTrain + ";" + price + ";" + quantity + ";" + powerTrain + ";" + electricRange;
+    }
 
     @Override
-    public int getAvailable() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public void rent() throws VehicleNotAvailableException { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public String toFileString() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public String toString() { throw new UnsupportedOperationException("TODO"); }
+    public String toString() {
+    	return  "Car ID: " + carId + "\nVehicle Type: " + vehicleType + "\nSubtype: " + subtype + "\nSpeed: " + speed + "\nFuel: " + fuel + "\nSeats: " + seats + "\nYear: " + year + "\nDrivetrain: " + driveTrain + "\nPrice: " + price + "\nQuantity: " + quantity + "\nPower Train: " + powerTrain + "\nElectric Range: " + electricRange;
+    }
 }

@@ -1,28 +1,21 @@
 ﻿package ProblemDomain;
 
-import ProblemDomain.exceptions.VehicleNotAvailableException;
-
 public class Hatchback extends Vehicle {
+	
+	protected String hatchType;
 
-    // TODO: hatch type code field (S/T/P) and any helpers
+	public Hatchback(String id, String t, String st, int s, double f, int sts, int y, String dt, double p, int q, String ht) {
+		super(id, t, st, s, f, sts, y, dt, p, q);
+		hatchType = ht;
+	}
 
-    public Hatchback() {
-        super();
-        // TODO
+    @Override
+    public String toFileString() {
+    	return carId + ";" + vehicleType + ";" + subtype + ";" + speed + ";" + fuel + ";" + seats + ";" + year + ";" + driveTrain + ";" + price + ";" + quantity + ";" + hatchType;
     }
 
     @Override
-    public boolean isAvailable() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public int getAvailable() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public void rent() throws VehicleNotAvailableException { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public String toFileString() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public String toString() { throw new UnsupportedOperationException("TODO"); }
+    public String toString() {
+    	return  "Car ID: " + carId + "\nVehicle Type: " + vehicleType + "\nSubtype: " + subtype + "\nSpeed: " + speed + "\nFuel: " + fuel + "\nSeats: " + seats + "\nYear: " + year + "\nDrivetrain: " + driveTrain + "\nPrice: " + price + "\nQuantity: " + quantity + "\nHatch Type: " + hatchType;
+    }
 }

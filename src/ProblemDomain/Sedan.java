@@ -1,28 +1,21 @@
 ﻿package ProblemDomain;
 
-import ProblemDomain.exceptions.VehicleNotAvailableException;
-
 public class Sedan extends Vehicle {
+	
+	protected String trunkSize;
 
-    // TODO: trunk size code field (L/S/M) and any helpers
-
-    public Sedan() {
-        super();
-        // TODO
+	public Sedan(String id, String t, String st, int s, double f, int sts, int y, String dt, double p, int q, String ts) {
+        super(id, t, st, s, f, sts, y, dt, p, q);
+        trunkSize = ts;
     }
 
     @Override
-    public boolean isAvailable() { throw new UnsupportedOperationException("TODO"); }
+    public String toFileString() {
+    	return carId + ";" + vehicleType + ";" + subtype + ";" + speed + ";" + fuel + ";" + seats + ";" + year + ";" + driveTrain + ";" + price + ";" + quantity + ";" + trunkSize;
+    }
 
     @Override
-    public int getAvailable() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public void rent() throws VehicleNotAvailableException { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public String toFileString() { throw new UnsupportedOperationException("TODO"); }
-
-    @Override
-    public String toString() { throw new UnsupportedOperationException("TODO"); }
+    public String toString() {
+    	return  "Car ID: " + carId + "\nVehicle Type: " + vehicleType + "\nSubtype: " + subtype + "\nSpeed: " + speed + "\nFuel: " + fuel + "\nSeats: " + seats + "\nYear: " + year + "\nDrivetrain: " + driveTrain + "\nPrice: " + price + "\nQuantity: " + quantity + "\nTrunk Size: " + trunkSize;
+    }
 }
